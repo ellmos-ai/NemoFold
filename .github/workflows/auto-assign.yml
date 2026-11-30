@@ -15,6 +15,11 @@ permissions:
 
 jobs:
   assign:
+    # Bot authors (dependabot[bot] etc.) cannot be assigned: with the
+    # organization branch below the author would be the assignee, and the
+    # API answers 403 instead of dropping it, which turned every Dependabot
+    # PR red (#10, #11).
+    if: github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

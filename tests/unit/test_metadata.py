@@ -256,6 +256,7 @@ def test_auto_assign_and_label_sync_workflows():
     assert "timeout-minutes: 5" in aa_text
     assert "cancel-in-progress: true" in aa_text
     assert "pull-requests: write" in aa_text
+    assert "if: github.event.pull_request.user.type != 'Bot'" in aa_text
 
     ls_text = label_sync_file.read_text(encoding="utf-8")
     assert "EndBug/label-sync@v2" in ls_text
